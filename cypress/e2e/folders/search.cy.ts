@@ -288,7 +288,7 @@ describe("Issue #92: [Speed and usability] Add search to folder overview", () =>
           expect(a.text()).to.match(/work/i);
         });
 
-      cy.setFieldByLabel("Sort by", "expires-last");
+      cy.getByLabelText("Sort by").select("Expires last");
       cy.wait("@filterFolders");
 
       cy.get("@q").should("have.value", "work");

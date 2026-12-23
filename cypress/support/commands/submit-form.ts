@@ -14,10 +14,7 @@ export default function submitForm<T = unknown>(
   }
 
   if (subject.prop("tagName") !== "FORM") {
-    subject = subject.closest("form");
-    if (subject.length !== 1) {
-      throw new Error(`Expected FORM element, got ${subject.prop("tagName")}`);
-    }
+    throw new Error(`Expected FORM element, got ${subject.prop("tagName")}`);
   }
 
   const form = subject as JQuery<HTMLFormElement>;
@@ -36,16 +33,16 @@ export default function submitForm<T = unknown>(
   const log =
     options?.log !== false
       ? logCommand(
-          "submitForm",
-          {
-            subject,
-            fields,
-            "All fields": body,
-            method,
-            action,
-          },
-          `${method} ${action}`,
-        )
+        "submitForm",
+        {
+          subject,
+          fields,
+          "All fields": body,
+          method,
+          action,
+        },
+        `${method} ${action}`,
+      )
       : undefined;
 
   return cy

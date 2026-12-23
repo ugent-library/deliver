@@ -21,7 +21,8 @@ export default function makeFolder(
     }
   });
 
-  cy.getLabel("Folder name", NO_LOG)
+  cy.getByText("Folder name", NO_LOG)
+    .closest("form", NO_LOG)
     .submitForm({ name }, NO_LOG)
     .then((response) => {
       if (!noRedirect && response.redirectedToUrl) {

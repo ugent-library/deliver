@@ -183,14 +183,14 @@ describe("Managing files", () => {
 
     cy.get("@uploadProgress").should("not.be.visible");
 
-    cy.contains(fileName).should("not.exist");
+    cy.getByText(fileName).should("not.exist");
 
     // Wait some time to make sure the file is not still being processed on the server
     cy.wait(2000);
 
     cy.reload();
 
-    cy.contains(fileName).should("not.exist");
+    cy.getByText(fileName).should("not.exist");
     cy.contains(".card-header", "Available files").should("contain", "0 items");
     cy.get("#files table tbody tr").should("have.length", 0);
   });
@@ -216,13 +216,11 @@ describe("Managing files", () => {
 
     cy.visit("@shareUrl");
 
-    cy.contains(
-      `Library delivery from ${Cypress.expose("DEFAULT_SPACE")}: ${FOLDER_NAME}`,
-    )
+    cy.getByText(`Library delivery from ${Cypress.expose("DEFAULT_SPACE")}: ${FOLDER_NAME}`)
       .should("be.visible")
       .then(function () {
-        cy.contains(this.shareUrl).should("be.visible");
-        cy.contains(this.adminUrl).should("not.exist");
+        cy.getByText(`Public shareable link: ${this.shareUrl}`).should("be.visible");
+        cy.getByText(`Public shareable link: ${this.adminUrl}`).should("not.exist");
 
         assertNumberOfDownloads("test.txt", 0);
         assertNumberOfDownloads("test.pdf", 0);
@@ -240,7 +238,7 @@ describe("Managing files", () => {
 
         // Now test each individual download using the file name link in the first column
         cy.readFile("cypress/downloads/test.txt").should("not.exist");
-        cy.contains("test.txt").click();
+        cy.getByText("test.txt").click();
         cy.readFile("cypress/downloads/test.txt");
 
         cy.reload();
@@ -249,7 +247,7 @@ describe("Managing files", () => {
         assertNumberOfDownloads("test.json", 1);
 
         cy.readFile("cypress/downloads/test.pdf").should("not.exist");
-        cy.contains("test.pdf").click();
+        cy.getByText("test.pdf").click();
         cy.readFile("cypress/downloads/test.pdf");
 
         cy.reload();
@@ -258,7 +256,7 @@ describe("Managing files", () => {
         assertNumberOfDownloads("test.json", 1);
 
         cy.readFile("cypress/downloads/test.json").should("not.exist");
-        cy.contains("test.json").click();
+        cy.getByText("test.json").click();
         cy.readFile("cypress/downloads/test.json");
 
         cy.reload();
@@ -320,7 +318,7 @@ describe("Managing files", () => {
     assertNumberOfDownloads("test.json", 3);
 
     cy.readFile("cypress/downloads/test.txt").should("not.exist");
-    cy.contains("test.txt").click();
+    cy.getByText("test.txt").click();
     cy.readFile("cypress/downloads/test.txt");
 
     cy.reload();
@@ -331,7 +329,7 @@ describe("Managing files", () => {
     assertTotalNumberOfDownloads(10);
 
     cy.readFile("cypress/downloads/test.pdf").should("not.exist");
-    cy.contains("test.pdf").click();
+    cy.getByText("test.pdf").click();
     cy.readFile("cypress/downloads/test.pdf");
 
     cy.reload();
@@ -342,7 +340,7 @@ describe("Managing files", () => {
     assertTotalNumberOfDownloads(11);
 
     cy.readFile("cypress/downloads/test.json").should("not.exist");
-    cy.contains("test.json").click();
+    cy.getByText("test.json").click();
     cy.readFile("cypress/downloads/test.json");
 
     cy.reload();
