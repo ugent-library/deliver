@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Log progress, results and errors of the `gc files` and `expire folders` CLI commands (run as separate Nomad jobs)
+
 ### Fixed
 
 ### Security
