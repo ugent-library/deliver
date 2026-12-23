@@ -17,7 +17,7 @@
   },
   "precommit": "precommit",
   "devDependencies": {
-    "cypress": "^16.2.0",
+    "cypress": "^16.7.0",
     "cypress-common": "github:ugent-library/cypress-common#v3.17.5",
     "dayjs": "^1.11.10",
     "env-cmd": "^10.1.0",
@@ -47,6 +47,6 @@
     "fsevents@2.3.2": true,
     "pre-commit@1.2.2": true,
     "spawn-sync@1.0.15": true,
-    "cypress@16.2.0": true
+    "cypress@16.7.0": true
   }
 }

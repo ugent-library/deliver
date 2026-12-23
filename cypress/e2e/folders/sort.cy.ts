@@ -54,7 +54,7 @@ describe("Issue #73: [Speed and usability] Add sort to folder overview on expiry
     cy.visitSpace({ qs: { q: randomSuffix, sort: "expires-last" } });
     cy.get("@sort").should("have.value", "expires-last");
 
-    cy.setFieldByLabel("Sort by", "default");
+    cy.getByLabelText("Sort by").select("Expires first");
     cy.wait("@filterFolders");
 
     cy.get("#folders table tbody tr td:first-of-type a")
@@ -66,7 +66,7 @@ describe("Issue #73: [Speed and usability] Add sort to folder overview on expiry
     cy.visitSpace({ qs: { q: randomSuffix } });
     cy.get("@sort").should("have.value", "default");
 
-    cy.setFieldByLabel("Sort by", "expires-last");
+    cy.getByLabelText("Sort by").select("Expires last");
     cy.wait("@filterFolders");
 
     cy.get("#folders table tbody tr td:first-of-type a")
@@ -78,7 +78,7 @@ describe("Issue #73: [Speed and usability] Add sort to folder overview on expiry
     cy.visitSpace();
     cy.get("@sort").should("have.value", "default");
 
-    cy.setFieldByLabel("Sort by", "expires-last");
+    cy.getByLabelText("Sort by").select("Expires last");
     cy.wait("@filterFolders");
     cy.getParams("sort").should("eq", "expires-last");
     cy.get("@sort").should("have.value", "expires-last");
@@ -97,7 +97,7 @@ describe("Issue #73: [Speed and usability] Add sort to folder overview on expiry
     cy.visitSpace();
     cy.get("@sort").should("have.value", "default");
 
-    cy.setFieldByLabel("Sort by", "expires-last");
+    cy.getByLabelText("Sort by").select("Expires last");
     cy.wait("@filterFolders")
       .should("have.nested.property", "request.query")
       .should("contain", { sort: "expires-last" });
@@ -124,7 +124,7 @@ describe("Issue #73: [Speed and usability] Add sort to folder overview on expiry
 
     cy.get("@sort").should("have.value", "expires-last");
 
-    cy.setFieldByLabel("Sort by", "default");
+    cy.getByLabelText("Sort by").select("Expires first");
     cy.wait("@filterFolders")
       .should("have.nested.property", "request.query")
       .should("contain", { sort: "default" });

@@ -66,7 +66,7 @@ describe("Issue #87: Postpone button (extend folder expiration date by one month
   });
 
   function testPostpone(initDate: dayjs.Dayjs) {
-    cy.contains("expires on")
+    cy.getByText(/expires on/)
       .should("be.visible")
       .invoke("text")
       .then((expiresOn: string) => {
@@ -95,13 +95,11 @@ describe("Issue #87: Postpone button (extend folder expiration date by one month
       ),
     )
       .within(function (this: Record<string, unknown>) {
-        cy.contains(`Current expiration date: ${this.expirationDate}`).should(
+        cy.getByText(`Current expiration date: ${this.expirationDate}`, { exact: false }).should(
           "be.visible",
         );
         // Since tests run instantly, this will be the same date
-        cy.contains(
-          `Expiration date after postponing: ${this.nextExpirationDate}`,
-        ).should("be.visible");
+        cy.getByText(`Expiration date after postponing: ${this.nextExpirationDate}`, { exact: false }).should("be.visible");
       })
       .closeModal("Postpone");
 
@@ -127,7 +125,7 @@ describe("Issue #87: Postpone button (extend folder expiration date by one month
 
     cy.reload();
 
-    cy.contains("expires on")
+    cy.getByText("expires on", { exact: false })
       .should("be.visible")
       .invoke("text")
       .should("contain", "@nextExpirationDate");

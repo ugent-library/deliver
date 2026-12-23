@@ -16,7 +16,7 @@ describe("Managing folders", () => {
 
     cy.getFolderCount("total").as("totalNumberOfFolders", { type: "static" });
 
-    cy.setFieldByLabel("Folder name", FOLDER_NAME);
+    cy.getByLabelText("Folder name").type(FOLDER_NAME);
     cy.contains(".btn", "Make folder").click();
 
     cy.extractFolderId().getFolderShareUrl(FOLDER_NAME).as("shareUrl");
@@ -74,7 +74,7 @@ describe("Managing folders", () => {
 
     cy.visitSpace();
 
-    cy.setFieldByLabel("Folder name", ` \t  ${FOLDER_NAME}  ${NBSP} `);
+    cy.getByLabelText("Folder name").type(` \t  ${FOLDER_NAME}  ${NBSP} `);
     cy.contains(".btn", "Make folder").click();
 
     cy.get(".bc-toolbar-title")
@@ -96,7 +96,7 @@ describe("Managing folders", () => {
       .should("not.have.attr", "autofocus");
     cy.get("#folder-name-invalid").should("not.exist");
 
-    cy.setFieldByLabel("Folder name", " ");
+    cy.getByLabelText("Folder name").type(" ");
     cy.contains(".btn", "Make folder").click();
 
     cy.get("#folder-name")
@@ -128,7 +128,7 @@ describe("Managing folders", () => {
       .should("not.have.attr", "autofocus");
     cy.get("#folder-name-invalid").should("not.exist");
 
-    cy.setFieldByLabel("Folder name", FOLDER_NAME);
+    cy.getByLabelText("Folder name").type(FOLDER_NAME);
     cy.contains(".btn", "Make folder").click();
 
     cy.get("#folder-name")
@@ -151,13 +151,13 @@ describe("Managing folders", () => {
     cy.location("pathname").as("previousPathname");
 
     cy.get(".bc-toolbar-title").should("contain.text", FOLDER_NAME1);
-    cy.contains("Copy public shareable link")
+    cy.contains(".btn", "Copy public shareable link")
       .next("input")
       .should("have.value", "@previousShareUrl");
 
     cy.contains(".btn", "Edit").click();
 
-    cy.setFieldByLabel("Folder name", FOLDER_NAME2);
+    cy.getByLabelText("Folder name").clear().type(FOLDER_NAME2);
     cy.contains(".btn", "Save changes").click();
 
     cy.extractFolderId(false)
@@ -180,7 +180,7 @@ describe("Managing folders", () => {
       FOLDER_NAME2,
       "Folder title should change after edit",
     );
-    cy.contains("Copy public shareable link")
+    cy.contains(".btn", "Copy public shareable link")
       .next("input")
       .should("have.value", "@newShareUrl");
   });
@@ -194,8 +194,7 @@ describe("Managing folders", () => {
 
     cy.contains(".btn", "Edit").click();
 
-    cy.setFieldByLabel(
-      "Folder name",
+    cy.getByLabelText("Folder name").clear().type(
       ` \t   ${FOLDER_NAME} (updated)  ${NBSP} `,
     );
     cy.contains(".btn", "Save changes").click();
@@ -225,7 +224,7 @@ describe("Managing folders", () => {
     cy.get("#folder-name").should("not.have.class", "is-invalid");
     cy.get("#folder-name-invalid").should("not.exist");
 
-    cy.setFieldByLabel("Folder name", " ");
+    cy.getByLabelText("Folder name").clear().type(" ");
     cy.contains(".btn", "Save changes").click();
 
     cy.get("#folder-name").should("have.class", "is-invalid");
@@ -255,7 +254,7 @@ describe("Managing folders", () => {
     cy.get("#folder-name").should("not.have.class", "is-invalid");
     cy.get("#folder-name-invalid").should("not.exist");
 
-    cy.setFieldByLabel("Folder name", FOLDER_NAME1);
+    cy.getByLabelText("Folder name").clear().type(FOLDER_NAME1);
     cy.contains(".btn", "Save changes").click();
 
     cy.get("#folder-name").should("have.class", "is-invalid");
@@ -270,7 +269,7 @@ describe("Managing folders", () => {
     cy.get("#folder-name").should("not.have.class", "is-invalid");
     cy.get("#folder-name-invalid").should("not.exist");
 
-    cy.setFieldByLabel("Folder name", FOLDER_NAME2);
+    cy.getByLabelText("Folder name").clear().type(FOLDER_NAME2);
     cy.contains(".btn", "Save changes").click();
 
     cy.get("#folder-name").should("have.class", "is-invalid");
@@ -278,7 +277,7 @@ describe("Managing folders", () => {
       .should("be.visible")
       .and("have.text", "name must be unique");
 
-    cy.setFieldByLabel("Folder name", FOLDER_NAME1);
+    cy.getByLabelText("Folder name").type(FOLDER_NAME1);
     cy.contains(".btn", "Save changes").click();
 
     cy.location("pathname").should("eq", "@folder1Url");

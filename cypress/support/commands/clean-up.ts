@@ -35,6 +35,7 @@ function deleteAllTestFolders(log: Cypress.Log, space: string) {
         cy.visit(`${href}/edit`, NO_LOG);
 
         cy.contains(".btn", "Delete folder", NO_LOG)
+          .closest("form", NO_LOG)
           .submitForm(undefined, NO_LOG)
           .then(() => updateLogMessage(log, ".", ""));
       })

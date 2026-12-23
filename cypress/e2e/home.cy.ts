@@ -21,7 +21,7 @@ describe("The home page", () => {
       .should("not.have.class", "c-sidebar--dark-gray");
 
     cy.get(".c-sub-sidebar").should("not.exist");
-    cy.contains("Your deliver spaces").should("not.exist");
+    cy.getByText("Your deliver spaces").should("not.exist");
   });
 
   it("should redirect to the login page when clicking the Login buttons", () => {

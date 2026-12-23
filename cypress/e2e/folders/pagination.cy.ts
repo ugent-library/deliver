@@ -341,7 +341,7 @@ describe("Issue #91: [Speed and usability] Add pagination to folder overview", (
     cy.visitSpace({ qs: { limit: 3 } });
     cy.getParams("sort").should("not.exist");
 
-    cy.setFieldByLabel("Sort by", "expires-last");
+    cy.getByLabelText("Sort by").select("Expires last");
     cy.wait("@getFolders");
 
     cy.getFolderCount("total").should("eq", 21);
@@ -428,7 +428,7 @@ describe("Issue #91: [Speed and usability] Add pagination to folder overview", (
     cy.getActivePage().should("eq", 2);
     cy.getFolderCount("text").should("eq", "Showing 21-21 of 21 folder(s)");
 
-    cy.setFieldByLabel("Sort by", "expires-last");
+    cy.getByLabelText("Sort by").select("Expires last");
     cy.wait("@getFolders");
     cy.getParams("offset").should("not.exist");
     cy.getActivePage().should("eq", 1);
@@ -440,7 +440,7 @@ describe("Issue #91: [Speed and usability] Add pagination to folder overview", (
     cy.getActivePage().should("eq", 2);
     cy.getFolderCount("text").should("eq", "Showing 21-21 of 21 folder(s)");
 
-    cy.setFieldByLabel("Sort by", "default");
+    cy.getByLabelText("Sort by").select("Expires first");
     cy.wait("@getFolders");
     cy.getParams("offset").should("not.exist");
     cy.getParams("sort").should("not.exist");
